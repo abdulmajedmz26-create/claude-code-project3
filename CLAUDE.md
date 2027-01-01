@@ -12,3 +12,4 @@ For every request, in projects and in general chats:
 4. If nothing suitable exists, say so and do the work directly.
 5. Skip the search for greetings, confirmations and short questions.
 6. At the end of the reply, name the skill used and any skill newly installed.
+7. In cloud sessions, search with: NODE_USE_ENV_PROXY=1 npx -y skills find <words>
