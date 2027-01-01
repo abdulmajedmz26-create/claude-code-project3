@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خدمة إرشاد المزارعين</title>
+<meta name="claude:search" content="صفحة تعريفية عربية لخدمة إرشاد زراعي. يختار المزارع نوع مشكلته فيرى ما يجهّزه، ثم يكتب طلبه وينسخه جاهزًا. تصميم بحقل أخضر ونخلة وسماء صفراء. نموذج أولي لصفحة هبوط.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#06231b);--ink:light-dark(#0b2a21,#eaf5ee);--mute:light-dark(#456158,#a9c6b9);
+--sky:light-dark(#FFC629,#0a3a2d);--skyink:light-dark(#00382a,#fff);--sun:light-dark(#fff3c4,#FFC629);
+--far:light-dark(#8fce5a,#14664c);--mid:light-dark(#46C752,#0f7a4f);--soil:light-dark(#005D45,#04291f);
+--line:light-dark(#c9dbd2,#24503f);--link:light-dark(#005D45,#7fe08a);--panel:light-dark(#fff,#0b3227)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Lina Sans","IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(44px,6vw,84px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+h1,h2,h3,p,ul,ol{margin:0}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.3;font-weight:700;max-width:18em;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,38px);line-height:1.35;margin-bottom:12px;text-wrap:balance}
+h3{font-size:21px;line-height:1.5}
+a{color:var(--link)}
+:focus-visible{outline:3px solid #46C752;outline-offset:3px}
+.skip{position:absolute;inset-inline-start:16px;top:-60px;background:#fff;color:#005D45;padding:8px 16px;z-index:9}.skip:focus{top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 26px;border:0;border-radius:8px;background:#005D45;color:#fff;font-family:inherit;font-weight:500;font-size:17px;line-height:1.4;text-decoration:none;cursor:pointer}
+.btn:hover{background:#00442f}
+.hero .btn{background:light-dark(#005D45,#FFC629);color:light-dark(#fff,#00382a)}
+
+/* المشهد الافتتاحي */
+.hero{position:relative;background:var(--sky);color:var(--skyink);min-height:clamp(620px,88vh,800px);overflow:hidden;padding-inline:max(5vw,16px)}
+.hero .in{position:relative;z-index:2}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;padding-block:18px}
+nav b{font-size:20px;margin-inline-end:auto}
+nav a{color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center}nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.lead{padding-top:clamp(20px,4vw,48px)}
+.lead p{font-size:19px;max-width:34em;margin-block:14px 24px}
+.land{position:absolute;inset:auto 0 0;width:100%;height:50%;display:block;overflow:visible}
+.palm{position:absolute;left:5%;bottom:13%;height:72%;width:auto;z-index:1}
+
+/* الاختيار */
+.pick{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);margin-top:32px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.tabs{display:grid}
+.tabs button{font-family:inherit;font-weight:500;font-size:18px;line-height:1.5;text-align:start;min-height:72px;padding:14px 24px;border:0;border-bottom:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.tabs button:last-child{border-bottom:0}
+.tabs button:hover{text-decoration:underline;text-underline-offset:6px}
+.tabs button[aria-pressed=true]{background:#005D45;color:#fff}
+.out{background:#005D45;color:#fff;padding:clamp(22px,3vw,40px)}
+.out ul{padding:0;list-style:none;margin-block:14px 26px}
+.out li{padding:10px 30px 10px 0;position:relative;border-bottom:1px solid #ffffff2e}
+.out li::before{content:"";position:absolute;right:2px;top:20px;width:13px;height:7px;border:solid #FFC629;border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.out .btn{background:#FFC629;color:#00382a}.out .btn:hover{background:#ffd75f}
+
+/* الخطوات */
+.steps{background:#46C752;color:#00281d}
+.steps ol{list-style:none;padding:0;margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.steps li{border-top:4px solid #005D45;padding-top:16px}
+.steps p{margin-top:4px}
+
+/* النموذج */
+.req{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:start}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+label{display:grid;gap:6px;font-weight:500}.w{grid-column:1/-1}
+input,select,textarea{font-family:inherit;font-weight:400;font-size:17px;line-height:1.6;width:100%;min-height:50px;padding:10px 14px;border:1px solid light-dark(#6f8b80,#5d8875);border-radius:8px;background:var(--panel);color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+form .btn{justify-self:start}
+.mute{color:var(--mute);font-size:16px}
+.slip{background:#FFC629;color:#00281d;border-radius:12px;padding:clamp(22px,3vw,34px)}
+.slip pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 20px}
+#msg{margin-top:12px;min-height:30px}
+
+/* الأسئلة */
+.faq{border-top:1px solid var(--line)}
+.faq .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px 56px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:500;font-size:19px;padding-block:16px}
+details p{padding-bottom:20px;max-width:62ch}
+footer{background:#00382a;color:#fff}footer .in{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between}
+footer.band{padding-block:34px}
+
+@media(max-width:760px){
+.hero{min-height:760px}.land{height:40%}.palm{height:44%;left:2%;bottom:10%}
+nav{gap:0 20px}nav b{flex-basis:100%}
+.pick,.req,.steps ol,.faq .in{grid-template-columns:minmax(0,1fr)}
+.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs button{padding:12px 16px;font-size:17px;border-inline-end:1px solid var(--line)}
+.steps ol{gap:24px}}
+@media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}form .btn{justify-self:stretch}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="hero">
+<div class="in">
+<nav aria-label="التنقل الرئيسي"><b>إرشاد المزارعين</b><a href="#prepare">جهّز طلبك</a><a href="#steps">الخطوات</a><a href="#request">اكتب طلبك</a><a href="#faq">الأسئلة</a></nav>
+<div class="lead">
+<h1>محصولك يحتاج إلى رأي مختص؟<br>ابدأ من هنا</h1>
+<p>صف ما تراه في مزرعتك، واعرف ما الذي تجهّزه، واخرج بطلب واضح يفهمه المرشد الزراعي من أول قراءة.</p>
+<a class="btn" href="#request">اكتب طلبك</a>
+</div></div>
+<svg class="land" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="560" cy="120" r="104" fill="var(--sun)"/>
+<path d="M0 130Q220 40 470 120T930 100T1440 90V420H0Z" fill="var(--far)"/>
+<path d="M0 175Q380 120 760 165T1440 150V420H0Z" fill="var(--mid)"/>
+<path d="M0 205Q720 170 1440 205V420H0Z" fill="var(--soil)"/>
+<g id="rows" fill="var(--mid)"></g>
+</svg>
+<svg class="palm" viewBox="0 0 420 560" aria-hidden="true">
+<ellipse cx="160" cy="548" rx="150" ry="11" fill="#00281d" opacity=".45"/>
+<path d="M192 548Q206 350 196 170H226Q232 350 240 548Z" fill="#8a5a2b"/>
+<path d="M192 548Q206 350 196 170H208Q216 350 210 548Z" fill="#67401c"/>
+<g id="notch" stroke="#4d2f13" stroke-width="4" fill="none"></g>
+<g id="fronds"></g>
+<g fill="#c8641b"><ellipse cx="180" cy="206" rx="15" ry="32"/><ellipse cx="244" cy="206" rx="15" ry="32"/></g>
+<g fill="#e88a35"><ellipse cx="248" cy="200" rx="7" ry="22"/><ellipse cx="184" cy="200" rx="7" ry="22"/></g>
+</svg>
+</header>
+
+<main id="main">
+<section class="band" id="prepare"><div class="in">
+<h2>ما الذي تواجهه في مزرعتك؟</h2>
+<p>اختر الأقرب إلى حالتك لتعرف ما تجهّزه قبل إرسال الطلب.</p>
+<div class="pick"><div class="tabs" id="tabs"></div><div class="out" id="out" aria-live="polite"></div></div>
+</div></section>
+
+<section class="band steps" id="steps"><div class="in">
+<h2>من الحقل إلى المرشد في ثلاث خطوات</h2>
+<ol>
+<li><h3>عاين وصوّر</h3><p>التقط صورًا في ضوء النهار: صورة للحقل كاملًا، وأخرى قريبة لموضع المشكلة.</p></li>
+<li><h3>اكتب الطلب</h3><p>املأ الحقول أدناه، فيتكوّن نص مرتّب يجمع المعلومات التي يحتاج إليها المرشد.</p></li>
+<li><h3>انسخ وأرسل</h3><p>انسخ النص وأرسله مع الصور إلى المرشد الزراعي الذي تتعامل معه.</p></li>
+</ol></div></section>
+
+<section class="band" id="request"><div class="in req">
+<div><h2>اكتب طلبك</h2>
+<p class="mute">تبقى بياناتك في جهازك؛ فهذه الصفحة لا ترسلها ولا تحفظها.</p>
+<form id="f">
+<label for="name">الاسم<input id="name" autocomplete="name" required></label>
+<label for="region">المنطقة<select id="region" required></select></label>
+<label for="kind">نوع المشكلة<select id="kind"></select></label>
+<label for="crop">المحصول<input id="crop" placeholder="مثال: نخيل" required></label>
+<label for="desc" class="w">وصف المشكلة<textarea id="desc" required placeholder="متى بدأت؟ وما الذي تغيّر؟ وهل تنتشر؟"></textarea></label>
+<button class="btn">انسخ الطلب</button>
+</form><p id="msg" role="status"></p></div>
+<aside class="slip"><h3>هكذا يظهر طلبك</h3><pre id="prev"></pre><p>أرفق الصور عند الإرسال.</p></aside>
+</div></section>
+
+<section class="band faq" id="faq"><div class="in">
+<h2>أسئلة قبل أن تبدأ</h2>
+<div>
+<details open><summary>هل يُغني الطلب عن زيارة المزرعة؟</summary><p>لا. يساعد الطلب المرشد على فهم الحالة مبدئيًا، وقد يرى أن المعاينة الميدانية ضرورية.</p></details>
+<details><summary>هل أستخدم مبيدًا قبل وصول الرد؟</summary><p>يُفضّل التريّث حتى تُشخَّص الحالة؛ فقد يخفي الرش الأعراض، أو لا يناسب المشكلة أصلًا. وإن كنت قد استخدمت مبيدًا، فاذكر اسمه وتاريخ الرش في الطلب.</p></details>
+<details><summary>كيف ألتقط صورة مفيدة؟</summary><p>صوّر في ضوء النهار دون تقريب رقمي، وضع بجانب الإصابة شيئًا معروف الحجم، كقلم، وصوّر نباتًا سليمًا للمقارنة.</p></details>
+</div></div></section>
+</main>
+<footer class="band"><div class="in"><b>إرشاد المزارعين</b><span>نموذج تصميمي أولي، ومحتواه قابل للاستبدال.</span><a href="#main" style="color:#FFC629">العودة إلى الأعلى</a></div></footer>
+
+<script>{
+const $=i=>document.getElementById(i);
+const K=[
+['آفة أو مرض','جهّز ما يُظهر الإصابة',['صورة قريبة لوجهي الورقة المصابة','صورة لنبات سليم للمقارنة','تاريخ ملاحظة الأعراض أول مرة','أسماء المبيدات المستخدمة مؤخرًا، إن وُجدت']],
+['الري والمياه','جهّز ما يصف نظام الري',['مصدر المياه ونوع نظام الري','مدة الري وعدد مراته في الأسبوع','آخر نتيجة لتحليل المياه، إن وُجدت','صورة للمواضع الجافة أو المشبعة بالماء']],
+['التربة والتسميد','جهّز ما يصف التربة',['آخر نتيجة لتحليل التربة، إن وُجدت','أنواع الأسمدة ومواعيد إضافتها','المحصول السابق في الموقع نفسه','صورة للتربة والنبات معًا']],
+['ضعف الإنتاج','جهّز ما يوضّح التغيّر',['إنتاج هذا الموسم والموسم السابق','صنف المحصول وموعد زراعته','ما تغيّر في الري أو التسميد','صور من مواضع متفرقة في الحقل']]];
+const R=['الرياض','مكة المكرمة','المدينة المنورة','القصيم','المنطقة الشرقية','عسير','تبوك','حائل','الحدود الشمالية','جازان','نجران','الباحة','الجوف'];
+$('region').innerHTML='<option value="">اختر المنطقة</option>'+R.map(r=>`<option>${r}</option>`).join('');
+$('kind').innerHTML=K.map(k=>`<option>${k[0]}</option>`).join('');
+$('tabs').innerHTML=K.map((k,i)=>`<button type="button" data-i="${i}">${k[0]}</button>`).join('');
+const text=()=>['طلب استشارة زراعية',
+ 'الاسم: '+($('name').value.trim()||'…'),'المنطقة: '+($('region').value||'…'),'نوع المشكلة: '+$('kind').value,
+ 'المحصول: '+($('crop').value.trim()||'…'),'الوصف: '+($('desc').value.trim()||'…')].join('\n');
+const prev=()=>{$('prev').textContent=text();$('msg').textContent=''};
+const pick=i=>{
+ document.querySelectorAll('#tabs button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ $('out').innerHTML=`<h3>${K[i][1]}</h3><ul>${K[i][2].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#request">اكتب طلبك بهذا النوع</a>`;
+ $('kind').selectedIndex=i;prev()};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i)};
+$('f').oninput=e=>e.target.id==='kind'?pick($('kind').selectedIndex):prev();
+$('f').onsubmit=async e=>{e.preventDefault();
+ try{await navigator.clipboard.writeText(text());$('msg').textContent='نُسخ الطلب. ألصقه في رسالتك وأرفق الصور.'}
+ catch{getSelection().selectAllChildren($('prev'));$('msg').textContent='تعذّر النسخ التلقائي. حدّدنا لك النص لتنسخه يدويًا.'}};
+pick(0);
+let s='';for(let i=-11;i<=11;i++){const t=720+i*52,b=720+i*210;s+=`<path d="M${t-5} 198L${t+5} 198L${b+48} 420L${b-48} 420Z"/>`}$('rows').innerHTML=s;
+s='';for(let y=200;y<540;y+=24)s+=`<path d="M${200+(540-y)*.01} ${y}q16 12 ${30+(y-200)*.04} 0"/>`;$('notch').innerHTML=s;
+s='';[[-200,120],[200,120],[-205,20],[205,20],[-150,-85],[150,-85],[-60,-140],[70,-140],[-135,190],[135,190]].forEach(([x,y],i)=>{
+ const q=x*.55,w=y-95;s+=`<path fill="${i%2?'#2fae4a':'#0b7a4b'}" d="M211 172Q${211+q} ${172+w} ${211+x} ${172+y}Q${211+q*.8} ${172+w+62} 211 172Z"/>`});$('fronds').innerHTML=s;
+}</script>
+</body></html>
